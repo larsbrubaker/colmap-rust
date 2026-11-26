@@ -4,7 +4,8 @@
 # The app crates depend on agg-gui by path (`../../agg-gui/...`, see CLAUDE.md "agg-gui is
 # ours"), so every job checks out colmap-rust into `colmap-rust/` and larsbrubaker/agg-gui into
 # `agg-gui/` side by side, matching a dev machine's `rust-apps/` layout. agg-gui's own crates
-# take agg-rust, clipper2-rust and tess2-rust from crates.io, so no other checkouts are needed.
+# take agg-rust and tess2-rust as path dependencies on the checkouts next to it
+# (`../../agg-rust`, `../../tess2-rust`), so every job checks those two out beside it as well.
 name: CI
 
 on:
@@ -46,6 +47,16 @@ jobs:
           repository: larsbrubaker/agg-gui
           ref: ${{ inputs.agg_gui_ref || env.AGG_GUI_REF }}
           path: agg-gui
+      - name: Checkout agg-rust
+        uses: actions/checkout@v7
+        with:
+          repository: larsbrubaker/agg-rust
+          path: agg-rust
+      - name: Checkout tess2-rust
+        uses: actions/checkout@v7
+        with:
+          repository: larsbrubaker/tess2-rust
+          path: tess2-rust
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
@@ -77,6 +88,16 @@ jobs:
           repository: larsbrubaker/agg-gui
           ref: ${{ inputs.agg_gui_ref || env.AGG_GUI_REF }}
           path: agg-gui
+      - name: Checkout agg-rust
+        uses: actions/checkout@v7
+        with:
+          repository: larsbrubaker/agg-rust
+          path: agg-rust
+      - name: Checkout tess2-rust
+        uses: actions/checkout@v7
+        with:
+          repository: larsbrubaker/tess2-rust
+          path: tess2-rust
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown, wasm32-wasip1

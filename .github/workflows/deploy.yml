@@ -5,7 +5,8 @@
 #
 # Like ci.yml, colmap-rust is checked out into `colmap-rust/` and larsbrubaker/agg-gui into
 # `agg-gui/` side by side, because the app crates depend on agg-gui by path (CLAUDE.md
-# "agg-gui is ours"). Modeled on agg-gui's deploy-demo.yml.
+# "agg-gui is ours"), with agg-rust and tess2-rust beside them (agg-gui's own path
+# dependencies). Modeled on agg-gui's deploy-demo.yml.
 name: Deploy web app
 
 on:
@@ -51,6 +52,16 @@ jobs:
           repository: larsbrubaker/agg-gui
           ref: ${{ inputs.agg_gui_ref || env.AGG_GUI_REF }}
           path: agg-gui
+      - name: Checkout agg-rust
+        uses: actions/checkout@v7
+        with:
+          repository: larsbrubaker/agg-rust
+          path: agg-rust
+      - name: Checkout tess2-rust
+        uses: actions/checkout@v7
+        with:
+          repository: larsbrubaker/tess2-rust
+          path: tess2-rust
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
