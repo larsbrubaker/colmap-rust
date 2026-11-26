@@ -334,6 +334,9 @@ impl GpsTransform {
 
                 let mut e = eta;
                 let mut n = xi;
+                // The index is the series term (2 (i + 1)) as well as the coefficient's
+                // place, as in COLMAP's loop.
+                #[allow(clippy::needless_range_loop)]
                 for i in 0..UTM_ORDER {
                     let doubled_index = 2.0 * (i + 1) as f64;
                     e += params.alpha[i]
@@ -374,6 +377,8 @@ impl GpsTransform {
 
                 let mut xi_prime = 0.0;
                 let mut eta_prime = 0.0;
+                // As above: the index is the series term too.
+                #[allow(clippy::needless_range_loop)]
                 for i in 0..UTM_ORDER {
                     let doubled_index = 2.0 * (i + 1) as f64;
                     xi_prime += params.beta[i]
@@ -388,6 +393,7 @@ impl GpsTransform {
                 let chi = fns::asin(fns::sin(xi_prime) / fns::cosh(eta_prime));
 
                 let mut phi = chi;
+                #[allow(clippy::needless_range_loop)]
                 for i in 0..UTM_ORDER {
                     let doubled_index = 2.0 * (i + 1) as f64;
                     phi += params.delta[i] * fns::sin(doubled_index * chi);

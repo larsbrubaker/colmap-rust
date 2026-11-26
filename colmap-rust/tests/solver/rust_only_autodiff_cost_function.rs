@@ -230,8 +230,8 @@ fn rust_only_angle_axis_quaternion_derivatives_at_zero() {
     angle_axis_to_quaternion(&angle_axis, &mut quaternion);
     assert_eq!(quaternion[0].a, 1.0);
     for i in 0..3 {
-        for k in 0..3 {
-            assert_eq!(quaternion[i + 1].v[k], if i == k { 0.5 } else { 0.0 });
+        for (k, &lane) in quaternion[i + 1].v.iter().enumerate() {
+            assert_eq!(lane, if i == k { 0.5 } else { 0.0 });
         }
     }
 
@@ -244,8 +244,8 @@ fn rust_only_angle_axis_quaternion_derivatives_at_zero() {
     let mut back = [Jet::<3>::constant(0.0); 3];
     quaternion_to_angle_axis(&q, &mut back);
     for (i, jet) in back.iter().enumerate() {
-        for k in 0..3 {
-            assert_eq!(jet.v[k], if i == k { 2.0 } else { 0.0 });
+        for (k, &lane) in jet.v.iter().enumerate() {
+            assert_eq!(lane, if i == k { 2.0 } else { 0.0 });
         }
     }
 }

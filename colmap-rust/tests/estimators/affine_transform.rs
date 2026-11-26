@@ -107,6 +107,8 @@ fn affine2d_estimate_robust() {
 
     // Make sure outliers were detected correctly.
     assert_eq!(report.support.num_inliers, num_inliers);
+    // Indexed on purpose: a mask shorter than the samples must fail here, not end the loop.
+    #[allow(clippy::needless_range_loop)]
     for i in 0..num_inliers + num_outliers {
         if i >= num_inliers {
             assert!(!report.inlier_mask[i]);

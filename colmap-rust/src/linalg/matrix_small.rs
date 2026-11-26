@@ -9,15 +9,24 @@ use super::{Matrix3d, Vector2d, Vector3d};
 
 matrix_common!(
     /// Fixed-size 2x2 matrix of doubles. Replacement for `Eigen::Matrix2d`.
-    Matrix2d, Matrix2d, 2, 2
+    Matrix2d,
+    Matrix2d,
+    2,
+    2
 );
 matrix_common!(
     /// Fixed-size 2x3 matrix of doubles. Replacement for `Eigen::Matrix2x3d`.
-    Matrix2x3d, Matrix3x2d, 2, 3
+    Matrix2x3d,
+    Matrix3x2d,
+    2,
+    3
 );
 matrix_common!(
     /// Fixed-size 3x2 matrix of doubles. Replacement for `Eigen::Matrix3x2d`.
-    Matrix3x2d, Matrix2x3d, 3, 2
+    Matrix3x2d,
+    Matrix2x3d,
+    3,
+    2
 );
 
 matrix_vector_product!(Matrix2d, Vector2d, Vector2d, 2, 2);

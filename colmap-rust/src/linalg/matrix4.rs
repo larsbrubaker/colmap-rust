@@ -17,15 +17,24 @@ use super::{Matrix3d, Vector3d, Vector4d};
 
 matrix_common!(
     /// Fixed-size 3x4 matrix of doubles. Replacement for `Eigen::Matrix3x4d`.
-    Matrix3x4d, Matrix4x3d, 3, 4
+    Matrix3x4d,
+    Matrix4x3d,
+    3,
+    4
 );
 matrix_common!(
     /// Fixed-size 4x4 matrix of doubles. Replacement for `Eigen::Matrix4d`.
-    Matrix4d, Matrix4d, 4, 4
+    Matrix4d,
+    Matrix4d,
+    4,
+    4
 );
 matrix_common!(
     /// Fixed-size 4x3 matrix of doubles: only the transpose of a [`Matrix3x4d`].
-    Matrix4x3d, Matrix3x4d, 4, 3
+    Matrix4x3d,
+    Matrix3x4d,
+    4,
+    3
 );
 
 matrix_vector_product!(Matrix3x4d, Vector4d, Vector3d, 3, 4);

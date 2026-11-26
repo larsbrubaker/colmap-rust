@@ -83,6 +83,8 @@ pub fn validate_report(
         report.support.num_inliers,
         data.num_samples - data.num_outliers
     );
+    // Indexed on purpose: a mask shorter than the samples must fail here, not end the loop.
+    #[allow(clippy::needless_range_loop)]
     for i in 0..data.num_samples {
         assert_eq!(report.inlier_mask[i], i >= data.num_outliers, "sample {i}");
     }

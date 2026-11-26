@@ -14,7 +14,10 @@ use super::{Matrix3x2d, Vector3d};
 
 matrix_common!(
     /// Fixed-size 3x3 matrix of doubles. Replacement for `Eigen::Matrix3d`.
-    Matrix3d, Matrix3d, 3, 3
+    Matrix3d,
+    Matrix3d,
+    3,
+    3
 );
 
 matrix_vector_product!(Matrix3d, Vector3d, Vector3d, 3, 3);

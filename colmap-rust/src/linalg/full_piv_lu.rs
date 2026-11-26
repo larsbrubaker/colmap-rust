@@ -157,6 +157,8 @@ impl FullPivLu {
 
         // c = P b.
         let mut c = b.as_slice().to_vec();
+        // k is the row swapped as well as its transposition's place.
+        #[allow(clippy::needless_range_loop)]
         for k in 0..self.diagonal_size {
             c.swap(k, self.row_transpositions[k]);
         }

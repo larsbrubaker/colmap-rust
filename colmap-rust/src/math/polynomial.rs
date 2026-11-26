@@ -162,12 +162,11 @@ pub fn find_cubic_polynomial_roots(c2: f64, c1: f64, c0: f64) -> (usize, Vector3
     let mut b = (2.0 * c2 * c2 * c2 - 9.0 * c2 * c1) / 27.0 + c0;
     let mut c = b * b / 4.0 + a * a * a / 27.0;
     let mut roots = [0.0; 3];
-    let num_roots;
-    if c > 0.0 {
+    let num_roots = if c > 0.0 {
         c = fns::sqrt(c);
         b *= -0.5;
         roots[0] = fns::cbrt(b + c) + fns::cbrt(b - c) - c2_over_3;
-        num_roots = 1;
+        1
     } else {
         c = 3.0 * b / (2.0 * a) * fns::sqrt(-3.0 / a);
         let d = 2.0 * fns::sqrt(-a / 3.0);
@@ -175,8 +174,8 @@ pub fn find_cubic_polynomial_roots(c2: f64, c1: f64, c0: f64) -> (usize, Vector3
         roots[0] = d * fns::cos(acos_over_3) - c2_over_3;
         roots[1] = d * fns::cos(acos_over_3 - K2_PI_OVER_3) - c2_over_3;
         roots[2] = d * fns::cos(acos_over_3 - K4_PI_OVER_3) - c2_over_3;
-        num_roots = 3;
-    }
+        3
+    };
 
     // Single Newton iteration.
     for root in roots.iter_mut().take(num_roots) {

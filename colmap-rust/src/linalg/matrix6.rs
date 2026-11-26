@@ -13,7 +13,10 @@ use super::Matrix3d;
 
 matrix_common!(
     /// Fixed-size 6x6 matrix of doubles. Replacement for `Eigen::Matrix6d`.
-    Matrix6d, Matrix6d, 6, 6
+    Matrix6d,
+    Matrix6d,
+    6,
+    6
 );
 
 matrix_product!(Matrix6d, Matrix6d, Matrix6d, 6, 6, 6);

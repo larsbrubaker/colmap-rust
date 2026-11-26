@@ -153,6 +153,8 @@ fn rust_only_loransac_refine_only_local_estimator() {
     let report = loransac.estimate(&data.x, &data.y).unwrap();
     assert!(report.success);
     assert_eq!(report.support.num_inliers, 600);
+    // Indexed on purpose: a mask shorter than the samples must fail here, not end the loop.
+    #[allow(clippy::needless_range_loop)]
     for i in 0..data.num_samples {
         assert_eq!(report.inlier_mask[i], i >= data.num_outliers, "sample {i}");
     }

@@ -232,6 +232,8 @@ impl Ldlt {
     fn solve_in_place(&self, x: &mut [f64]) {
         let n = self.ldl.rows();
         let m = self.ldl.as_slice();
+        // k is the row swapped as well as its transposition's place.
+        #[allow(clippy::needless_range_loop)]
         for k in 0..n {
             x.swap(k, self.transpositions[k]);
         }

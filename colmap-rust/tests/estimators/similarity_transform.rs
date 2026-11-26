@@ -107,6 +107,8 @@ fn validate_robust_report(
 
     // Make sure outliers were detected correctly.
     assert_eq!(report.support.num_inliers, num_inliers);
+    // Indexed on purpose: a mask shorter than the samples must fail here, not end the loop.
+    #[allow(clippy::needless_range_loop)]
     for i in 0..num_inliers + num_outliers {
         assert_eq!(report.inlier_mask[i], i < num_inliers, "sample {i}");
     }
