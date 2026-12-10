@@ -31,7 +31,8 @@ jobs:
       ico: assets/icon/colmap-rust.ico
       png: assets/icon/colmap-rust-1024.png
       uninstall-guid: "{D643A5B2-77F1-458A-B4F7-EEB5A440835B}"
-      # The Font Awesome font's license (SIL OFL 1.1) ships too; Noto Sans's comes with the setup exe.
+      # The Font Awesome font's license (SIL OFL 1.1) ships too; Noto Sans's (Noto-LICENSE-OFL.txt)
+      # is added to every package by the shared workflow.
       files: >-
         README.md
         LICENSE
