@@ -508,4 +508,5 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - **Noto Sans Regular**, by The Noto Project Authors
   (<https://github.com/notofonts/latin-greek-cyrillic>). See `Noto-LICENSE-OFL.txt`.
 - **Font Awesome 4.7.0** (font files), by Dave Gandy / Fort Awesome
-  (<https://fontawesome.io/license/>). See `font-awesome-LICENSE.md`.
+  (<https://fontawesome.io/license/>). See `font-awesome-LICENSE.md` and
+  `FontAwesome-LICENSE-OFL.txt`.
