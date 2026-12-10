@@ -1,0 +1,35 @@
+# Release builds of COLMAP Rust, through the rust-apps family's shared release workflow in
+# NativeInstaller: a Linux tar.gz, a Windows zip and setup exe, and a macOS universal zip.
+#
+# A tag `v*` (matching the workspace version) builds everything and publishes a GitHub Release.
+# A manual run (workflow_dispatch) only builds the packages and keeps them as workflow artifacts.
+#
+# The siblings are the repos ci.yml checks out beside colmap-rust: agg-gui (the app crates'
+# path dependency) and agg-rust and tess2-rust (agg-gui's). Releases build agg-gui's main.
+# THIRD_PARTY_NOTICES.md ships with the binaries, as the ported upstreams' licenses require.
+#
+# The uninstall GUID identifies COLMAP Rust's install on every PC: it must never change.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: larsbrubaker/NativeInstaller/.github/workflows/rust-app-release.yml@main
+    with:
+      name: COLMAP Rust
+      id: colmap-rust
+      package: colmap-native
+      bin: colmap-rust
+      siblings: agg-gui agg-rust tess2-rust
+      ico: assets/icon/colmap-rust.ico
+      png: assets/icon/colmap-rust-1024.png
+      uninstall-guid: "{D643A5B2-77F1-458A-B4F7-EEB5A440835B}"
+      files: README.md LICENSE THIRD_PARTY_NOTICES.md
+      macos-category: public.app-category.graphics-design
