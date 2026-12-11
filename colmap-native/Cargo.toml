@@ -21,3 +21,6 @@ agg-gui-shell = { path = "../../agg-gui/agg-gui-shell" }
 colmap-app = { path = "../colmap-app" }
 # Native backends only; agg-gui-shell itself enables just `wgsl`.
 wgpu = { version = "29", default-features = false, features = ["wgsl", "vulkan", "dx12", "metal"] }
+# Panic reports to the MatterHackers CrashReporter, with the user's consent; the release
+# workflow compiles the ingest key in (CRASH_REPORTER_KEY), so other builds never send.
+crash-report = { version = "0.1", features = ["agg-gui"] }

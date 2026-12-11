@@ -58,3 +58,9 @@ opt-level = 2
 # agg-gui, agg-gui-wgpu, agg-gui-shell and agg-gui-web-shell are path dependencies on the sibling
 # checkout (../agg-gui, github.com/larsbrubaker/agg-gui), not crates.io, so an
 # upstream fix is usable as soon as it lands there. See CLAUDE.md "agg-gui is ours".
+#
+# The crash-report crate (colmap-native) depends on agg-gui from crates.io; its prompt sheet must
+# be the same agg-gui as the app's path dependency, or its widget would not be ours. CI and the
+# release workflow check agg-gui out beside colmap-rust, so this resolves there as it does here.
+[patch.crates-io]
+agg-gui = { path = "../agg-gui/agg-gui" }

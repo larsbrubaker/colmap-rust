@@ -39,3 +39,7 @@ jobs:
         THIRD_PARTY_NOTICES.md
         colmap-app/assets/fonts/FontAwesome-LICENSE-OFL.txt
       macos-category: public.app-category.graphics-design
+    # The app's CrashReporter ingest key: compiled into the release build, and used to upload
+    # its symbols. Without it the release still builds, but never sends crash reports.
+    secrets:
+      CRASH_REPORTER_KEY: ${{ secrets.CRASH_REPORTER_KEY }}
