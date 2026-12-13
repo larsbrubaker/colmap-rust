@@ -1,7 +1,7 @@
 //! Headless UI test harness for COLMAP Rust (testing net 3, CLAUDE.md).
 //!
 //! [`TestHarness`] builds the real production tree (`colmap_app::build_app`) over a fresh
-//! [`AppState`] after the shells' own startup (`install_theme_and_fonts`), with no window and
+//! [`AppState`] after the shells' own startup (`install_fonts`), with no window and
 //! no GPU. Tests drive it with synthetic mouse / wheel / key events that go through agg-gui's
 //! `App` dispatch exactly as a shell's would, re-laying out after every event, then assert on
 //! the live `AppState` and on the widget tree through agg-gui reflection (`find_widget_by_id`,
@@ -16,7 +16,7 @@
 
 use agg_gui::widget::{find_widget_by_id, find_widget_screen_rect};
 use agg_gui::{App, Key, Modifiers, MouseButton, Rect, Size, Widget};
-use colmap_app::{build_app, install_theme_and_fonts, AppState};
+use colmap_app::{build_app, install_fonts, AppState};
 
 /// Default harness viewport, matching the native shell's default logical size.
 pub const DEFAULT_WIDTH: f64 = 1280.0;
@@ -42,7 +42,7 @@ impl TestHarness {
         agg_gui::set_device_scale(1.0);
         // The shells' own startup, not a harness copy, so a registration startup stops
         // performing fails here too.
-        let font = install_theme_and_fonts(1.0).expect("bundled fonts load");
+        let font = install_fonts(1.0).expect("bundled fonts load");
         let mut app = App::new(build_app(&state, font));
         app.layout(Size::new(DEFAULT_WIDTH, DEFAULT_HEIGHT));
         Self {

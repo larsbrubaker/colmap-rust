@@ -6,9 +6,7 @@
 use std::sync::Arc;
 
 use agg_gui::text::Font;
-use agg_gui::{
-    current_visuals, FlexColumn, FlexRow, HAnchor, Insets, Label, Separator, Size, VAnchor, Widget,
-};
+use agg_gui::{FlexColumn, FlexRow, HAnchor, Insets, Label, Separator, Size, VAnchor, Widget};
 
 use crate::pipeline::Stage;
 use crate::state::AppState;
@@ -45,11 +43,10 @@ fn stage_row(state: &AppState, font: &Arc<Font>, stage: Stage) -> Box<dyn Widget
 
 /// Build the panel.
 pub fn build_pipeline_panel(state: &AppState, font: &Arc<Font>) -> Box<dyn Widget> {
-    let visuals = current_visuals();
     let mut column = FlexColumn::new()
         .with_gap(6.0)
         .with_inner_padding(Insets::symmetric(12.0, 10.0))
-        .with_background(visuals.panel_fill)
+        .with_panel_bg()
         .with_top_anchor(true)
         .with_v_anchor(VAnchor::STRETCH)
         .with_min_size(Size::new(PANEL_WIDTH, 0.0))

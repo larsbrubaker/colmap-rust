@@ -13,7 +13,7 @@ use std::sync::Arc;
 
 use agg_gui::App;
 use agg_gui_shell::{run, Frame, ShellConfig, ShellError, ShellHost, WgpuGfxCtx};
-use colmap_app::{build_app, install_theme_and_fonts, AppState, APP_TITLE};
+use colmap_app::{build_app, install_fonts, AppState, APP_TITLE};
 
 use bounds_store::{default_bounds_path, FileBoundsStore};
 
@@ -71,9 +71,19 @@ fn main() -> Result<(), ShellError> {
         config = config.with_screenshot(path, 3);
     }
 
-    let state = AppState::new();
+    let mut state = AppState::new();
+    if let Some(path) = bounds_path.map(|p| p.with_file_name("theme.txt")) {
+        let saved = std::fs::read_to_string(&path).ok();
+        state.theme = colmap_app::theme::Theme::new(saved.as_deref(), move |key| {
+            if let Some(dir) = path.parent() {
+                let _ = std::fs::create_dir_all(dir);
+            }
+            let _ = std::fs::write(&path, key);
+        })
+        .into();
+    }
     run(config, move |init| {
-        let font = install_theme_and_fonts(init.device_scale()).map_err(ShellError::app)?;
+        let font = install_fonts(init.device_scale()).map_err(ShellError::app)?;
         let mut root = build_app(&state, Arc::clone(&font));
         // Reports a previous run left: send them, or ask once (the answer is remembered).
         if let Some(reporter) = &reporter {

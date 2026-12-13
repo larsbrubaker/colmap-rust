@@ -19,6 +19,9 @@ solvers and robust pose and two-view geometry estimation, and CPU SIFT extractio
 and axes) and the pipeline stages, all still marked "Not yet ported". See [PORTING_PLAN.md](PORTING_PLAN.md). Sister project:
 [colmap-sharp](https://github.com/larsbrubaker/colmap-sharp) (the same port in C#).
 
+The top bar’s **Theme** control follows the system by default. Choose **Light** or **Dark**
+to save an override on this device. Select **System** to follow changes again.
+
 ## Build
 
 ```bash

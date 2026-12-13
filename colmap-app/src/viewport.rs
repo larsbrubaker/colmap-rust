@@ -8,8 +8,8 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use agg_gui::{
-    Color, DrawCtx, Event, EventResult, HAnchor, MouseButton, Point, Rect, Size, TransAffine,
-    VAnchor, Widget,
+    DrawCtx, Event, EventResult, HAnchor, MouseButton, Point, Rect, Size, TransAffine, VAnchor,
+    Widget,
 };
 use agg_gui_wgpu::{SharedCustomRenderer, WgpuGfxCtx};
 
@@ -18,9 +18,6 @@ use crate::viewport_render::ViewportRenderer;
 
 /// Widget id of the viewport.
 pub const VIEWPORT_ID: &str = "viewport-3d";
-
-/// Background behind the scene (dark neutral, like most reconstruction viewers).
-const BACKGROUND: Color = Color::rgb(0.11, 0.115, 0.13);
 
 /// What a held button does while dragging.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -96,7 +93,7 @@ impl Widget for Viewport3d {
     }
 
     fn paint(&mut self, ctx: &mut dyn DrawCtx) {
-        ctx.set_fill_color(BACKGROUND);
+        ctx.set_fill_color(ctx.visuals().bg_color);
         ctx.begin_path();
         ctx.rect(0.0, 0.0, self.bounds.width, self.bounds.height);
         ctx.fill();

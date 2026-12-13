@@ -17,6 +17,7 @@ use crate::scene::Scene;
 /// Everything the UI reads and writes.
 #[derive(Clone, Default)]
 pub struct AppState {
+    pub theme: Rc<crate::theme::Theme>,
     /// Status of each reconstruction stage (Pipeline panel).
     pub pipeline: Rc<RefCell<PipelineStatus>>,
     /// The 3D viewport's camera.

@@ -26,10 +26,10 @@ mod probe;
 mod web {
     use agg_gui_web_shell::agg_gui::App;
     use agg_gui_web_shell::{
-        start, web_sys, Backend, Frame, RedrawPolicy, WebShellConfig, WebShellError, WebShellHost,
-        WgpuGfxCtx,
+        start, web_sys, Backend, Frame, LocalStorageSettings, RedrawPolicy, SettingsStore,
+        WebShellConfig, WebShellError, WebShellHost, WgpuGfxCtx,
     };
-    use colmap_app::{build_app, install_theme_and_fonts, AppState};
+    use colmap_app::{build_app, install_fonts, AppState};
 
     use crate::frame_stats::test_hooks_requested;
     use crate::probe::{self, SharedProbe};
@@ -91,9 +91,15 @@ mod web {
             .with_device_label("colmap-rust")
             .with_redraw_policy(RedrawPolicy::Reactive)
             .with_offscreen_scene(test_hooks);
-        let state = AppState::new();
+        let store = LocalStorageSettings::new("colmap-rust.theme");
+        let saved = store.load();
+        let mut state = AppState::new();
+        state.theme = colmap_app::theme::Theme::new(saved.as_deref(), move |key| {
+            let _ = store.save(key);
+        })
+        .into();
         start(config, move |init| {
-            let font = install_theme_and_fonts(init.device_scale()).map_err(WebShellError::app)?;
+            let font = install_fonts(init.device_scale()).map_err(WebShellError::app)?;
             let app = App::new(build_app(&state, font));
             let host = WebHost {
                 state,

@@ -7,7 +7,7 @@
 //! page (on a GPU-less Linux runner its screenshots can come back blank while WebGPU renders fine).
 
 /// Channel margin for a pixel to count as red/green/blue: that channel beats both others by more
-/// than this, so the dark theme's greys, the text and anti-aliased grey edges never qualify.
+/// than this, so either theme's greys, the text and anti-aliased grey edges never qualify.
 pub const AXIS_MARGIN: i32 = 60;
 
 /// Pixel classes counted in a frame.
