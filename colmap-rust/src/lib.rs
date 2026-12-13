@@ -34,6 +34,7 @@
 //!   SIFT filter (scale space, detection, orientations, descriptors).
 //! - [`solver`]: the Ceres replacement — [`solver::Scalar`], [`solver::Jet`], the
 //!   `ceres/rotation.h` conversions and the autodiff cost functions.
+#![forbid(unsafe_code)]
 
 pub mod estimators;
 pub mod feature;

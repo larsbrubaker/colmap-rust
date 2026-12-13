@@ -12,6 +12,7 @@
 //! Coordinates: event helpers take agg-gui's physical-pixel screen space (origin top-left,
 //! Y down), like `App::on_mouse_*`; the harness runs at device scale 1, so physical equals
 //! logical. Widget rects from reflection are Y-up; [`TestHarness::center_of`] converts.
+#![forbid(unsafe_code)]
 
 use agg_gui::widget::{find_widget_by_id, find_widget_screen_rect};
 use agg_gui::{App, Key, Modifiers, MouseButton, Rect, Size, Widget};

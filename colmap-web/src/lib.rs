@@ -15,6 +15,7 @@
 //! With `?test=1` in the page URL it also renders through the shell's offscreen scene and installs
 //! `window.__colmap_frame_stats()` (`probe.rs`), which reads the rendered frame back from the GPU
 //! and returns its pixel statistics (`frame_stats.rs`) — what the smoke test asserts on.
+#![forbid(unsafe_code)]
 
 pub mod frame_stats;
 

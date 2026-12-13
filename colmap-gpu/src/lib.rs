@@ -10,6 +10,7 @@
 //!
 //! The WGSL PatchMatch kernels (colmap-sharp `Mvs/PatchMatchGpu*.cs`, `Mvs/Shaders/`) run through
 //! this seam. Tests: `tests/compute.rs` (`WebGpuComputeDeviceTests`).
+#![forbid(unsafe_code)]
 
 pub mod compute;
 pub mod webgpu;

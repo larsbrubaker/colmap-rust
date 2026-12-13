@@ -11,6 +11,7 @@
 //! `viewport_render` (the wgpu custom-render widget), `pipeline` + `pipeline_panel` (stage
 //! status), `chrome` (top bar, About), `backend_info` (GPU adapter labels), `state` (incl. the
 //! presented / ready flag), `fonts`, `widgets`.
+#![forbid(unsafe_code)]
 
 pub mod backend_info;
 pub mod camera;
