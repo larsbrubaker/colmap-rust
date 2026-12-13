@@ -1,3 +1,5 @@
+// Headless tests for the theme selector, saved preferences and live palette changes.
+
 use std::cell::RefCell;
 use std::rc::Rc;
 
